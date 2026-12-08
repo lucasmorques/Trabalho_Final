@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Histórico{% endblock %}
+{% block conteudo %}
+<h1>Histórico de empréstimos</h1>
+<form class="filtros" method="get">
+  <input name="ferramenta" placeholder="Ferramenta ou código" value="{{ f.ferramenta }}">
+  <input name="funcionario" placeholder="Funcionário ou matrícula" value="{{ f.funcionario }}">
+  <select name="situacao">
+    <option value="">Todos</option>
+    <option value="ABERTO" {{ 'selected' if f.situacao == 'ABERTO' }}>Em aberto</option>
+    <option value="DEVOLVIDO" {{ 'selected' if f.situacao == 'DEVOLVIDO' }}>Devolvidos</option>
+  </select>
+  <label class="inline">Retirada de <input type="date" name="de" value="{{ f.de }}"></label>
+  <label class="inline">até <input type="date" name="ate" value="{{ f.ate }}"></label>
+  <button class="btn">Filtrar</button>
+  <a class="btn secundario" href="{{ url_for('historico') }}">Limpar</a>
+</form>
+<div class="tabela-rolavel">
+<table>
+  <tr><th>Ferramenta</th><th>Funcionário</th><th>Retirada</th><th>Devolução</th><th>Condição / observação</th></tr>
+  {% for h in itens %}
+  <tr>
+    <td>{{ h.codigo }} · {{ h.ferramenta }}</td>
+    <td>{{ h.matricula }} · {{ h.funcionario }}</td>
+    <td>{{ h.data_retirada|dt }}</td>
+    <td>{% if h.data_devolucao is none %}<span class="selo emprestada">Em aberto</span>{% else %}{{ h.data_devolucao|dt }}{% endif %}</td>
+    <td>{% if h.condicao %}<span class="selo {{ 'disponivel' if h.condicao == 'BOA' else 'danificada' }}">{{ h.condicao|capitalize }}</span> {{ h.observacao or '' }}{% else %}-{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="mudo">Nenhum registro encontrado.</td></tr>
+  {% endfor %}
+</table>
+</div>
+
+{% endblock %}

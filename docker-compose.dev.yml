@@ -1,0 +1,9 @@
+# apenas para rodar o app em tempo  real com as alterações feitas no codigo
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+services:
+  app:
+    volumes:
+      - ./app:/app
+    environment:
+      FLASK_DEBUG: "1"
+    command: python app.py

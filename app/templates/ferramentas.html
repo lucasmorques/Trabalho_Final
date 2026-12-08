@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}Ferramentas{% endblock %}
+{% block conteudo %}
+<h1>Ferramentas</h1>
+
+<section class="cartao" id="formulario">
+  <h2>{{ 'Editar ferramenta ' ~ form.codigo if editando else 'Nova ferramenta' }}</h2>
+  <form method="post" class="grade-form">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="acao" value="{{ 'atualizar' if editando else 'cadastrar' }}">
+    <label>Código de patrimônio * <input name="codigo" maxlength="10" required {{ 'readonly' if editando }} value="{{ form.get('codigo', '') }}"></label>
+    <label>Nome * <input name="nome" maxlength="100" required value="{{ form.get('nome', '') }}"></label>
+    <label>Categoria *
+      <input name="categoria" maxlength="50" required list="lista-categorias" value="{{ form.get('categoria', '') }}"></label>
+    <datalist id="lista-categorias">{% for c in cats %}<option value="{{ c.v }}">{% endfor %}</datalist>
+    <label>Fabricante *
+      <input name="fabricante" maxlength="50" required list="lista-fabricantes" value="{{ form.get('fabricante', '') }}"></label>
+    <datalist id="lista-fabricantes">{% for c in fabs %}<option value="{{ c.v }}">{% endfor %}</datalist>
+    <div class="botoes"><button class="btn">{{ 'Salvar alterações' if editando else 'Cadastrar' }}</button>
+      {% if editando %}<a class="btn secundario" href="{{ url_for('ferramentas') }}">Cancelar</a>{% endif %}</div>
+  </form>
+</section>
+
+<form class="filtros" method="get">
+  <input name="q" placeholder="Código, nome, categoria ou fabricante" value="{{ q }}">
+  <select name="status">
+    <option value="">Todos os status</option>
+    {% for s in status_opcoes %}
+    <option value="{{ s }}" {{ 'selected' if status == s }}>{{ s|capitalize }}</option>{% endfor %}
+  </select>
+  <button class="btn">Filtrar</button>
+  <a class="btn secundario" href="{{ url_for('ferramentas') }}">Limpar</a>
+</form>
+<div class="tabela-rolavel">
+<table>
+  <tr><th>Código</th><th>Ferramenta</th><th>Categoria</th><th>Fabricante</th><th>Status</th><th>Responsável atual</th><th></th></tr>
+  {% for f in itens %}
+  <tr>
+    <td>{{ f.codigo }}</td><td>{{ f.nome }}</td><td>{{ f.categoria }}</td><td>{{ f.fabricante }}</td>
+    <td><span class="selo {{ f.status|lower }}">{{ f.status|capitalize }}</span></td>
+    <td>{% if f.responsavel %}{{ f.matricula_responsavel }} · {{ f.responsavel }}{% else %}-{% endif %}</td>
+    <td class="acoes">
+      {% if f.status == 'DISPONIVEL' %}<a class="btn pequeno" href="{{ url_for('emprestimos', ferramenta=f.codigo) }}">Emprestar</a>{% endif %}
+      <a class="btn pequeno secundario" href="{{ url_for('ferramentas', editar=f.codigo) }}#formulario">Editar</a>
+      <form method="post" class="inline" onsubmit="return confirm('Excluir esta ferramenta?');">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="acao" value="excluir">
+        <input type="hidden" name="codigo" value="{{ f.codigo }}">
+        <button class="btn pequeno perigo">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="mudo">Nenhuma ferramenta encontrada.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p class="mudo">Ferramentas com empréstimos registrados não podem ser excluídas.</p>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Empréstimos em aberto{% endblock %}
+{% block conteudo %}
+<h1>Empréstimos</h1>
+<p class="mudo">Ferramentas: {{ resumo.get('DISPONIVEL', 0) }} disponíveis · {{ resumo.get('EMPRESTADA', 0) }} emprestadas · {{ resumo.get('DANIFICADA', 0) }} danificadas</p>
+
+<section class="cartao">
+  <h2>Novo empréstimo</h2>
+  {% if not ferramentas %}<p class="mudo">Não há ferramentas disponíveis no momento.</p>{% endif %}
+  <form method="post" class="grade-form grade-emprestimo">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="acao" value="emprestar">
+    <label>Ferramenta (somente disponíveis) *
+      <select name="cod_ferramenta" required>
+        <option value="">Selecione…</option>
+        {% for f in ferramentas %}<option value="{{ f.codigo }}" {{ 'selected' if sel_ferramenta == f.codigo }}>{{ f.codigo }} · {{ f.nome }}</option>{% endfor %}
+      </select></label>
+    <label>Funcionário *
+      <select name="mat_funcionario" required>
+        <option value="">Selecione…</option>
+        {% for f in funcionarios %}<option value="{{ f.matricula }}">{{ f.matricula }} · {{ f.nome }}</option>{% endfor %}
+      </select></label>
+    <div class="botoes"><button class="btn">Registrar empréstimo</button></div>
+  </form>
+  <p class="mudo">A data e a hora da retirada são gravadas automaticamente.</p>
+</section>
+
+<h2>Em aberto</h2>
+<div class="tabela-rolavel">
+<table>
+  <tr><th>Ferramenta</th><th>Funcionário</th><th>Retirada</th><th>Registrar devolução</th></tr>
+  {% for e in itens %}
+  <tr>
+    <td>{{ e.codigo }} · {{ e.ferramenta }}</td>
+    <td>{{ e.matricula }} · {{ e.funcionario }}<br><small class="mudo">{{ e.setor }}</small></td>
+    <td>{{ e.data_retirada|dt }}</td>
+    <td>
+      <form method="post" class="devolucao">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="acao" value="devolver">
+        <input type="hidden" name="id" value="{{ e.id }}">
+        <select name="condicao" required>
+          <option value="BOA">Boa condição</option> <!-- apenas duas opções de condição -->
+          <option value="DANIFICADA">Danificada</option>
+        </select>
+        <input name="observacao" maxlength="255" placeholder="Observação">
+        <button class="btn pequeno">Devolver</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="mudo">Nenhum empréstimo em aberto.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p class="mudo">Caso a ferramenta esteja danificada, a observação é obrigatória.</p>
+{% endblock %}

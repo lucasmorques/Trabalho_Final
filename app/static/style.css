@@ -1,0 +1,110 @@
+:root{
+  --bg:#f8f8f8; --card:#fff; --texto:#000000; --mudo:#6b7785; --borda:#bbc0c5;
+  --azul:#1d2a35; --azul-esc:#345783; --verde:#1b7f4b; --vermelho:#c0392b; --amarelo:#b9770e;
+  --azul2:#23364d;
+}
+
+*{box-sizing:border-box}
+body
+  {margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--texto);
+    line-height:1.45
+  }
+  .topo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;background:var(--azul);color:#fff;padding:.6rem 1.25rem}
+  .topo a{color:#fff;text-decoration:none}
+  .marca{font-weight:700;font-size:1.1rem}
+  .topo nav{display:flex;flex-wrap:wrap;gap:.25rem .9rem;flex:1}
+  .topo nav a{opacity:.9;padding:.2rem 0;border-bottom:2px solid transparent}
+  .topo nav a:hover{opacity:1;border-bottom-color:#fff}
+  main{max-width:1150px;margin:1.25rem auto;padding:0 1rem}
+  h1{margin:.2rem 0 1rem;font-size:1.5rem} h2{font-size:1.15rem;margin-top:0}
+  .cartao{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem}
+  .estreito{max-width:520px;margin-left:auto;margin-right:auto}
+  label{display:block;margin-bottom:.8rem;font-weight:600;font-size:.92rem}
+
+  label.inline{
+    display:inline-flex;
+    align-items:center;
+    gap:.4rem;
+    margin:0;
+    font-weight:500
+  }
+  input,select{
+    width:100%;
+    padding:.5rem .6rem;
+    margin-top:.25rem;
+    border:1px solid var(--borda);
+    border-radius:6px;
+    background:var(--card);
+    color:var(--texto);
+    font:inherit
+  }
+
+  .filtros{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+  .filtros input,.filtros select{width:auto;flex:1 1 170px;margin:0}
+  .filtros label.inline input{flex:none}
+  .btn{display:inline-block;padding:.5rem 1rem;background:var(--azul2);color:#fff;border:0;border-radius:6px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--azul-esc)}
+  .btn.secundario{background:transparent;color:var(--azul);border:1px solid var(--azul)}
+  .btn.perigo{background:var(--vermelho)}
+  .btn.pequeno{padding:.25rem .6rem;font-size:.85rem}
+  .botoes{display:flex;gap:.6rem;margin-top:.5rem}
+  /* Formulário de cadastro/edição no topo de cada tela, em colunas */
+  .grade-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1rem;align-items:end}
+  .grade-form .botoes{grid-column:1/-1;margin:0 0 .8rem}
+  h2{margin-top:1.25rem}
+  .cartao h2{margin-top:0}
+  .linha-titulo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+  .tabela-rolavel{
+    overflow-x:auto
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--card);
+    border:1px solid var(--borda);
+    border-radius:8px
+  }
+
+  th,td{padding:.55rem .7rem;text-align:left;border-bottom:1px solid var(--borda);vertical-align:top}
+  th{font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mudo)}
+  .acoes{white-space:nowrap}
+  form.inline{display:inline}
+  .mudo{
+    color:var(--mudo)
+  } 
+  .texto-erro{color:var(--vermelho);font-weight:600}
+  .selo{display:inline-block;padding:.1rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid currentColor}
+  .selo.disponivel{color:var(--verde)} .selo.emprestada{color:var(--azul)} .selo.danificada{color:var(--vermelho)}
+  .aviso{padding:.7rem 1rem;border-radius:6px;margin-bottom:1rem;border:1px solid}
+  .aviso.ok{background:rgba(27,127,75,.12);border-color:var(--verde);color:var(--verde)}
+  .aviso.erro{background:rgba(192,57,43,.12);border-color:var(--vermelho);color:var(--vermelho)}
+  form.devolucao{
+    display:flex;
+    gap:.4rem;
+    min-width:360px
+  }
+
+  form.devolucao select{
+    flex:0 0 140px
+  } 
+  form.devolucao input{
+    flex:1
+  }
+  form.devolucao select,form.devolucao input{margin:0;padding:.3rem .5rem}
+  .erro-conexao{border-color:var(--vermelho)} .erro-conexao h1{color:var(--vermelho)}
+  pre{white-space:pre-wrap;background:var(--bg);padding:.6rem;border-radius:6px}
+  code{background:var(--bg);padding:.05rem .3rem;border-radius:4px}
+
+  .grade-emprestimo {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+.grade-emprestimo .botoes {
+    grid-column: auto;
+    margin: 0 0 .8rem;
+}

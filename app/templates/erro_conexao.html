@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Erro de conexão{% endblock %}
+{% block conteudo %}
+<section class="cartao erro-conexao">
+  <h1>⚠ Não foi possível conectar ao banco de dados</h1>
+  <p>O sistema não conseguiu se comunicar com o PostgreSQL. Nenhuma alteração foi realizada.</p>
+  <ul>
+    <li>Servidor: <code>{{ host }}:{{ porta }}</code> · Banco: <code>{{ banco }}</code></li>
+    <li>Verifique se o banco está em execução: <code>docker compose ps</code></li>
+    <li>Confira as credenciais e a porta no arquivo <code>.env</code>.</li>
+  </ul>
+  {% if detalhe %}<details><summary>Detalhe técnico</summary><pre>{{ detalhe }}</pre></details>{% endif %}
+  <p><a class="btn" href="javascript:location.reload()">Tentar novamente</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Funcionários{% endblock %}
+{% block conteudo %}
+<h1>Funcionários</h1>
+
+<section class="cartao" id="formulario">
+  <h2>{{ 'Editar funcionário ' ~ form.matricula if editando else 'Novo funcionário' }}</h2>
+  <form method="post" class="grade-form">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="acao" value="{{ 'atualizar' if editando else 'cadastrar' }}">
+    <label>Matrícula * <input name="matricula" type="number" min="1" required {{ 'readonly' if editando }} value="{{ form.get('matricula', '') }}"></label>
+    <label>Nome * <input name="nome" maxlength="100" required value="{{ form.get('nome', '') }}"></label>
+    <label>Setor *
+      <select name="setor" required>
+        <option value="">Selecione…</option>
+        {% for s in setores %}<option {{ 'selected' if form.get('setor') == s }}>{{ s }}</option>{% endfor %}
+      </select></label>
+    <div class="botoes"><button class="btn">{{ 'Salvar alterações' if editando else 'Cadastrar' }}</button>
+      {% if editando %}<a class="btn secundario" href="{{ url_for('funcionarios') }}">Cancelar</a>{% endif %}</div>
+  </form>
+</section>
+
+<form class="filtros" method="get">
+  <input name="q" placeholder="Nome, matrícula ou setor" value="{{ q }}">
+  <button class="btn">Buscar</button>
+  <a class="btn secundario" href="{{ url_for('funcionarios') }}">Limpar</a>
+</form>
+<div class="tabela-rolavel">
+<table>
+  <tr><th>Matrícula</th><th>Nome</th><th>Setor</th><th></th></tr>
+  {% for f in itens %}
+  <tr>
+    <td>{{ f.matricula }}</td><td>{{ f.nome }}</td><td>{{ f.setor }}</td>
+    <td class="acoes">
+      <a class="btn pequeno secundario" href="{{ url_for('funcionarios', editar=f.matricula) }}#formulario">Editar</a>
+      <form method="post" class="inline" onsubmit="return confirm('Excluir este funcionário?');">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}">
+        <input type="hidden" name="acao" value="excluir">
+        <input type="hidden" name="matricula" value="{{ f.matricula }}">
+        <button class="btn pequeno perigo">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4" class="mudo">Nenhum funcionário encontrado.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<p class="mudo">Funcionários com empréstimos registrados não podem ser excluídos.</p>
+{% endblock %}

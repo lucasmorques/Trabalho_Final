@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Almoxarifado{% endblock %} · Controle de Ferramentas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="{{ url_for('emprestimos') }}">Controle de Ferramentas</a>
+    <nav>
+      <a href="{{ url_for('emprestimos') }}">Empréstimos</a>
+      <a href="{{ url_for('ferramentas') }}">Ferramentas</a>
+      <a href="{{ url_for('funcionarios') }}">Funcionários</a>
+      <a href="{{ url_for('historico') }}">Histórico</a>
+    </nav>
+  </header>
+  <main>
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in mensagens %}
+        <div class="aviso {{ cat }}" role="alert">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+
+</html>
